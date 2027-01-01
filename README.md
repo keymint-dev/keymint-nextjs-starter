@@ -57,3 +57,7 @@ src/
 - [Keymint — Software Licensing API](https://keymint.dev)
 - [Keymint API docs](https://keymint.dev/docs)
 - [Keymint Dashboard](https://app.keymint.dev)
+
+## License
+
+The code in this starter is under the [MIT License](LICENSE).
