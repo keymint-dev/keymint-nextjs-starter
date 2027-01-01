@@ -27,16 +27,31 @@ export interface CreateLicenseParams {
   expiryDate?: string;
 }
 
+// Returns the customer's ID, creating the customer on their first license.
+// Sending `newCustomer` with every license fails from the second one on: an
+// email that already has a customer gets 409 and no key.
+async function getCustomerId(email: string, name: string): Promise<string> {
+  const admin = adminClient();
+  try {
+    return (await admin.createCustomer({ name, email })).data.id;
+  } catch (error) {
+    if ((error as { status?: number }).status !== 409) throw error;
+  }
+  // The search also matches parts of names and emails, so keep only the exact address.
+  const { data } = await admin.getAllCustomers({ email, limit: 100 });
+  const match = data.find((customer) => customer.email?.toLowerCase() === email.toLowerCase());
+  if (!match) throw new Error('Keymint customer not found');
+  return match.id;
+}
+
 export async function createCustomerLicense(params: CreateLicenseParams) {
+  const customerId = await getCustomerId(params.customerEmail, params.customerName);
   const res = await adminClient().createKey({
     productId: requireProduct(),
     maxActivations: `${params.maxActivations ?? 1}`,
     licenseType: 'node-locked',
     expiryDate: params.expiryDate,
-    newCustomer: {
-      name: params.customerName,
-      email: params.customerEmail,
-    },
+    customerId,
   });
   return res;
 }

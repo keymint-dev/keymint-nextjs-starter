@@ -3,11 +3,11 @@ export default function Home() {
     <main style={{ padding: '2rem', fontFamily: 'system-ui' }}>
       <h1>Next.js License Starter</h1>
       <p>
-        Your Keymint licensing backend is ready. Visit{' '}
+        Finish setting up your Keymint licensing backend: visit{' '}
         <a href="/dashboard/licenses" style={{ color: '#2563eb' }}>
           /dashboard/licenses
         </a>{' '}
-        to manage licenses.
+        for the next steps.
       </p>
     </main>
   );

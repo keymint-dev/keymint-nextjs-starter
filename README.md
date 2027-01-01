@@ -16,7 +16,7 @@ Copy `.env.example` to `.env.local` and set:
 
 | Variable | Description |
 |---|---|
-| `KEYMINT_ADMIN_API_KEY` | Admin API key (server-side license management) |
+| `KEYMINT_ADMIN_API_KEY` | Admin API key (server-side license management). Must not be restricted to a product: the customer endpoints refuse product-restricted keys |
 | `KEYMINT_CLIENT_API_KEY` | Client API key (activation/validation) |
 | `KEYMINT_PRODUCT_ID` | Your product ID |
 | `KEYMINT_WEBHOOK_SECRET` | Webhook signing secret: 64 hex characters, no prefix (the webhook route refuses requests until it is set) |
