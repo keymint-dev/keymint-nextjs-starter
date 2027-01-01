@@ -3,7 +3,7 @@ export default function LicensesPage() {
     <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto' }}>
       <h1>License Dashboard</h1>
       <p style={{ color: '#666', marginTop: '0.5rem' }}>
-        Your Keymint integration is active. Licenses created via the API will appear here.
+        This page does not list licenses yet. See them in the Keymint Dashboard, or load them here from your own database.
       </p>
       <div style={{ marginTop: '2rem', padding: '1rem', background: '#f0fdf4', borderRadius: '8px', border: '1px solid #bbf7d0' }}>
         <strong>Next steps:</strong>
